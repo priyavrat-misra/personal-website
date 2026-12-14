@@ -9,6 +9,23 @@ enableGitInfo = true
 pluralizelisttitles = false
 copyright = "&copy; 2022-{year} Priyavrat Misra.<br><em>This site is built on fundamentals and handcrafted for <abbr title='accessibility'>a11y</abbr>.</em>"
 
+[module]
+  [[module.mounts]]
+    source = "assets"
+    target = "assets"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "hugo_stats.json"
+    target = "assets/watching/hugo_stats.json"
+  [[module.mounts]]
+    source = "node_modules/katex/dist/katex.min.css"
+    target = "assets/vendor/katex/katex.min.css"
+  [[module.mounts]]
+    source = "node_modules/katex/dist/fonts"
+    target = "static/vendor/katex/fonts"
+
 [taxonomies]
   tag = "tags"
 
