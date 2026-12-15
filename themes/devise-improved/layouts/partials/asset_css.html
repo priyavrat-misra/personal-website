@@ -1,0 +1,24 @@
+{{- $res := .resource -}}
+{{- if and (not $res) .path -}}
+    {{- $res = resources.Get .path -}}
+{{- end -}}
+{{- with $res -}}
+    {{- $style := . -}}
+    {{- if $.scss -}}
+        {{- $style = $style | toCSS -}}
+    {{- end -}}
+    {{- if $.postcss -}}
+        {{- $style = $style | css.PostCSS -}}
+    {{- end -}}
+    {{- $shouldMinify := cond (isset $ "minify") $.minify hugo.IsProduction -}}
+    {{- if $shouldMinify -}}
+        {{- $style = $style | minify -}}
+    {{- end -}}
+    {{- if hugo.IsProduction -}}
+        {{- $style = $style | fingerprint -}}
+        {{- if $.postProcess -}}
+            {{- $style = $style | resources.PostProcess -}}
+        {{- end -}}
+    {{- end -}}
+    <link rel="stylesheet" href="{{ $style.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $style.Data.Integrity }}"{{ end }}>
+{{- end -}}

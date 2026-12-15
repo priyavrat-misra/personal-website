@@ -1,0 +1,13 @@
+{{- $res := .resource -}}
+{{- if and (not $res) .path -}}
+    {{- $res = resources.Get .path -}}
+{{- end -}}
+{{- with $res -}}
+    {{- $targetPath := $.targetPath | default (strings.TrimPrefix "/" .Name) -}}
+    {{- $opts := dict "targetPath" $targetPath "minify" hugo.IsProduction -}}
+    {{- $script := . | js.Build $opts -}}
+    {{- if hugo.IsProduction -}}
+        {{- $script = $script | fingerprint -}}
+    {{- end -}}
+    <script defer src="{{ $script.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $script.Data.Integrity }}"{{ end }}></script>
+{{- end -}}

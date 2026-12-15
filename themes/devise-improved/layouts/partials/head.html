@@ -17,17 +17,15 @@
     <link rel="preload" as="image" href="{{ $avatar1x.RelPermalink }}" imagesrcset="{{ $avatar1x.RelPermalink }} 1x{{ if $avatar2x }}, {{ $avatar2x.RelPermalink }} 2x{{ end }}">
     {{ end }}
 
-    {{- $overrideTemplate := resources.Get "sass/override.scss" -}}
-    {{- $styles := $overrideTemplate | resources.ExecuteAsTemplate "css/theme.scss" . | toCSS | css.PostCSS -}}
-
-    {{ if hugo.IsProduction -}}
-    {{- $styles = $styles | minify | fingerprint | resources.PostProcess -}}
-    {{- end }}
-
-    <link rel="stylesheet" href="{{ $styles.RelPermalink }}" {{ if hugo.IsProduction -}} integrity="{{ $styles.Data.Integrity }}" {{- end }}>
+    {{- $overrideTemplate := resources.Get "sass/override.scss" | resources.ExecuteAsTemplate "css/theme.scss" . -}}
+    {{- partial "asset_css.html" (dict "resource" $overrideTemplate "scss" true "postcss" true "postProcess" true) }}
 
     {{ if .Param "math" -}}
     {{- partialCached "math.html" . }}
+    {{- end }}
+
+    {{ if or (.Param "asciinema") (.HasShortcode "asciinema") -}}
+    {{- partialCached "asciinema.html" . }}
     {{- end }}
 
     {{ partial "extra_css.html" . }}

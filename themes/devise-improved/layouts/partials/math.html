@@ -1,12 +1,2 @@
-{{- $katexCss := resources.Get "vendor/katex/katex.min.css" -}}
-{{- if hugo.IsProduction -}}
-    {{- $katexCss = $katexCss | fingerprint -}}
-{{- end -}}
-<link rel="stylesheet" href="{{ $katexCss.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $katexCss.Data.Integrity }}"{{ end }}>
-
-{{- $jsOpts := dict "targetPath" "js/math.js" "minify" hugo.IsProduction -}}
-{{- $katexJs := resources.Get "js/math.js" | js.Build $jsOpts -}}
-{{- if hugo.IsProduction -}}
-    {{- $katexJs = $katexJs | fingerprint -}}
-{{- end -}}
-<script defer src="{{ $katexJs.RelPermalink }}"{{ if hugo.IsProduction }} integrity="{{ $katexJs.Data.Integrity }}"{{ end }}></script>
+{{- partial "asset_css.html" (dict "path" "vendor/katex/katex.min.css" "minify" false) }}
+{{ partial "asset_js.html" (dict "path" "js/math.js") -}}

@@ -25,6 +25,9 @@ copyright = "&copy; 2022-{year} Priyavrat Misra.<br><em>This site is built on fu
   [[module.mounts]]
     source = "node_modules/katex/dist/fonts"
     target = "static/vendor/katex/fonts"
+  [[module.mounts]]
+    source = "node_modules/asciinema-player/dist/bundle/asciinema-player.css"
+    target = "assets/vendor/asciinema-player/asciinema-player.css"
 
 [taxonomies]
   tag = "tags"

@@ -16,8 +16,4 @@
     </form>
 </div>
 
-{{ $script := resources.Get "js/subscribe.js" | minify }}
-{{ if hugo.IsProduction }}
-    {{ $script = $script | fingerprint }}
-{{ end }}
-<script src="{{ $script.RelPermalink }}" defer {{ if hugo.IsProduction }}integrity="{{ $script.Data.Integrity }}"{{ end }}></script>
+{{ partial "asset_js.html" (dict "path" "js/subscribe.js") }}

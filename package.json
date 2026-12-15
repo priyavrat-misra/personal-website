@@ -2,6 +2,7 @@
   "type": "module",
   "dependencies": {
     "@fullhuman/postcss-purgecss": "^9.1.0",
+    "asciinema-player": "^3.19.0",
     "autoprefixer": "^10.4.21",
     "bootstrap": "^5.3.8",
     "cssnano": "^10.1.1",
