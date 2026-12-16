@@ -9,7 +9,7 @@ form.addEventListener("submit", function (e) {
   statusDiv.textContent = "";
   statusDiv.className = "status-message";
 
-  fetch("https://website-backend.p-v.workers.dev/subscribers", {
+  fetch("https://api.priyavr.at/subscribers", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
