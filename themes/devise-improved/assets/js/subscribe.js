@@ -15,7 +15,6 @@ if (form && statusDiv && submitBtn && emailInput && turnstileContainer) {
     pendingSubmit = false;
     needsReset = false;
     submitBtn.disabled = false;
-    turnstileContainer.style.marginTop = "";
     if (turnstileWidgetId !== null && window.turnstile) {
       window.turnstile.reset(turnstileWidgetId);
     }
@@ -61,7 +60,6 @@ if (form && statusDiv && submitBtn && emailInput && turnstileContainer) {
   }
 
   function startChallenge() {
-    turnstileContainer.style.marginTop = "0.5rem";
     if (needsReset) {
       needsReset = false;
       window.turnstile.reset(turnstileWidgetId);

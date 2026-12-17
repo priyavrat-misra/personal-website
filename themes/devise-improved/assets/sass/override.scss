@@ -339,16 +339,23 @@ $currentPercentage: 0;
 #subscription-form {
     .form-group {
         display: flex;
-        gap: 0 0.5rem;
-        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .input-row {
+        display: flex;
+        gap: 0.5rem;
     }
 
     #turnstile-widget {
-        flex-basis: 100%;
+        max-width: 100%;
+        overflow-x: auto;
     }
 
     #email-input {
         flex: 1;
+        min-width: 0;
         padding: 0.25rem 0.5rem;
         border: 1px solid var(--color-border-default);
         border-radius: 0.375rem;
