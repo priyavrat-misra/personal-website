@@ -6,6 +6,7 @@
             <label for="email-input" class="sr-only">Email Address</label>
             <input type="email" id="email-input" name="email" placeholder="email@example.com" required aria-required="true">
             <button type="submit">Subscribe</button>
+            <div id="turnstile-widget"></div>
         </div>
 
         <small id="form-status" aria-live="polite" class="status-message"></small>
@@ -17,3 +18,4 @@
 </div>
 
 {{ partial "asset_js.html" (dict "path" "js/subscribe.js") }}
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" defer></script>
