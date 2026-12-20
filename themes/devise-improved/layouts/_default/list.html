@@ -9,7 +9,7 @@
     <code>{{ lower .Title }}</code>
 {{ end }}
 </h1>
-<ul class="list-unstyled">
+<ul id="post-list" class="list-unstyled">
     {{ range .Pages }}
     <li>
         <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" | safeHTML }}" class="muted-text">
@@ -18,7 +18,14 @@
         <a href="{{ .RelPermalink }}">
             {{ if .Draft }}[Draft] {{end}}{{ .Title }}
         </a>
+        <small class="muted-text post-views" hidden>
+            <span aria-hidden="true">&middot;</span>
+            <data class="view-count" value=""></data>
+        </small>
     </li>
     {{ end }}
 </ul>
+{{ if .Pages }}
+{{ partial "asset_js.html" (dict "path" "js/views.js") }}
+{{ end }}
 {{ end }}
