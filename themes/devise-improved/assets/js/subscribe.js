@@ -31,7 +31,7 @@ if (form && statusDiv && submitBtn && emailInput && turnstileContainer) {
     statusDiv.className = "status-message";
 
     try {
-      const response = await fetch("https://api.priyavr.at/subscribers", {
+      const response = await fetch(`${API_BASE}/subscribers`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -4,7 +4,7 @@
 {{- end -}}
 {{- with $res -}}
     {{- $targetPath := $.targetPath | default (strings.TrimPrefix "/" .Name) -}}
-    {{- $opts := dict "targetPath" $targetPath "minify" hugo.IsProduction -}}
+    {{- $opts := dict "targetPath" $targetPath "minify" hugo.IsProduction "defines" (dict "API_BASE" (jsonify site.Params.apiBase)) -}}
     {{- $script := . | js.Build $opts -}}
     {{- if hugo.IsProduction -}}
         {{- $script = $script | fingerprint -}}

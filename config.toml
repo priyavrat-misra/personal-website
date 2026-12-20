@@ -67,6 +67,7 @@ copyright = "&copy; 2022-{year} Priyavrat Misra.<br><em>This site is built on fu
   avatar_2x = "avatar/180x180.webp"
   knowsAbout = ["Software Engineering", "Distributed Systems", "Open Source", "Web Development"]
   math = false
+  apiBase = "https://api.priyavr.at"
   [[params.social]]
     title = "LinkedIn"
     url = "https://www.linkedin.com/in/priyavrat-misra/"

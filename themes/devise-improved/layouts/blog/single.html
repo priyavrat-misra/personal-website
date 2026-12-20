@@ -14,6 +14,12 @@
             {{- end }}
             {{- end }}
         </p>
+        <p id="post-views" hidden>
+            <small class="muted-text">
+                <span aria-hidden="true">{{ readFile "static/icons/eye.svg" | safeHTML }}</span>
+                <data id="view-count" value=""></data>
+            </small>
+        </p>
     </hgroup>
     {{ if gt .Params.tags 0 }}
     <ul id="tags" class="list-inline">
@@ -43,6 +49,7 @@
 </article>
 
 {{ partial "subscribe.html" . }}
+{{ partial "asset_js.html" (dict "path" "js/views.js") }}
 
 <a href="#" id="back-to-top" data-tooltip="Scroll to top" aria-label="scroll back to top">{{ readFile "static/icons/arrow-up-circle.svg" | safeHTML }}</a>
 <hr>
