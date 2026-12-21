@@ -2,17 +2,12 @@
 {{ $caption := .Get "caption" -}}
 {{ $cols := .Get "cols" -}}
 {{ $rows := .Get "rows" -}}
-{{ $autoplay := .Get "autoplay" -}}
 {{ $preload := .Get "preload" -}}
+{{ $keystroke := .Get "keystroke" -}}
 {{ $loop := .Get "loop" -}}
-{{ $startAt := .Get "startAt" | default (.Get "start-at") -}}
 {{ $speed := .Get "speed" -}}
-{{ $idleTimeLimit := .Get "idleTimeLimit" | default (.Get "idle-time-limit") -}}
-{{ $theme := .Get "theme" -}}
 {{ $poster := .Get "poster" -}}
-{{ $fit := .Get "fit" -}}
 {{ $controls := .Get "controls" -}}
-{{ $terminalFontSize := .Get "terminalFontSize" | default (.Get "terminal-font-size") -}}
 
 {{ $resource := resources.Get $src -}}
 {{ if not $resource -}}
@@ -31,17 +26,12 @@
        data-src="{{ $src }}"
        {{ with $cols }}data-cols="{{ . }}"{{ end }}
        {{ with $rows }}data-rows="{{ . }}"{{ end }}
-       {{ with $autoplay }}data-autoplay="{{ . }}"{{ end }}
        {{ with $preload }}data-preload="{{ . }}"{{ end }}
+       {{ with $keystroke }}data-keystroke="{{ . }}"{{ end }}
        {{ with $loop }}data-loop="{{ . }}"{{ end }}
-       {{ with $startAt }}data-start-at="{{ . }}"{{ end }}
        {{ with $speed }}data-speed="{{ . }}"{{ end }}
-       {{ with $idleTimeLimit }}data-idle-time-limit="{{ . }}"{{ end }}
-       {{ with $theme }}data-theme="{{ . }}"{{ end }}
-       {{ with $poster }}data-poster="{{ . }}"{{ end }}
-       {{ with $fit }}data-fit="{{ . }}"{{ end }}
+       {{ with $poster }}data-poster="{{ . | safeURL }}"{{ end }}
        {{ with $controls }}data-controls="{{ . }}"{{ end }}
-       {{ with $terminalFontSize }}data-terminal-font-size="{{ . }}"{{ end }}
        {{ if $caption }}aria-labelledby="{{ $captionId }}"{{ end }}>
   </div>
   {{ with $caption }}
