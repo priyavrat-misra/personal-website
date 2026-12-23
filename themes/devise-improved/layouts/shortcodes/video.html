@@ -3,6 +3,7 @@
 {{ $loop := .Get "loop" -}}
 {{ $preload := .Get "preload" | default "metadata" -}}
 {{ $src := .Get "src" -}}
+{{ $track := .Get "track" -}}
 
 {{ $type := "" -}}
 {{ $resource := resources.Get $src -}}
@@ -17,11 +18,27 @@
   {{ $src = $src | relURL -}}
 {{ end -}}
 
+{{ if $track -}}
+  {{ $trackResource := resources.Get $track -}}
+  {{ if not $trackResource -}}
+    {{ $trackResource = .Page.Resources.Get $track -}}
+  {{ end -}}
+
+  {{ if $trackResource -}}
+    {{ $track = $trackResource.RelPermalink -}}
+  {{ else -}}
+    {{ $track = $track | relURL -}}
+  {{ end -}}
+{{ end -}}
+
 {{ $captionBaseId := printf "video-caption-%d" .Ordinal -}}
 {{ $captionId := $captionBaseId | printf "%s-%s" .Page.File.UniqueID -}}
 <figure>
 <video controls preload="{{ $preload }}" {{ with $autoplay }}autoplay="{{ . }}"{{ end }} {{ with $loop }}loop="{{ . }}"{{ end }} {{ if $caption }}aria-labelledby="{{ $captionId }}"{{ end }}>
 <source src="{{ $src }}" {{ with $type }}type="{{ . }}"{{ end }}>
+{{ with $track -}}
+<track src="{{ . }}" kind="subtitles" srclang="en" label="English" default>
+{{ end -}}
 </video>
 {{ with $caption }}
 <figcaption id="{{ $captionId }}" class="text-center"><small>{{ . | $.Page.RenderString }}</small></figcaption>
