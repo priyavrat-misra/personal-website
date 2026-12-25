@@ -7,6 +7,7 @@ const turnstileContainer = document.getElementById("turnstile-widget");
 if (form && statusDiv && submitBtn && emailInput && turnstileContainer) {
   let turnstileToken = "";
   let turnstileWidgetId = null;
+  let turnstileScript = null;
   let pendingSubmit = false;
   let needsReset = false;
 
@@ -28,7 +29,6 @@ if (form && statusDiv && submitBtn && emailInput && turnstileContainer) {
 
     submitBtn.disabled = true;
     statusDiv.textContent = "";
-    statusDiv.className = "status-message";
 
     try {
       const response = await fetch(`${API_BASE}/subscribers`, {
@@ -104,10 +104,35 @@ if (form && statusDiv && submitBtn && emailInput && turnstileContainer) {
     }
   }
 
-  window.onTurnstileLoad = renderTurnstile;
-  if (window.turnstile) {
-    renderTurnstile();
+  function loadTurnstileScript() {
+    if (window.turnstile) {
+      renderTurnstile();
+      return;
+    }
+    if (turnstileScript) {
+      return;
+    }
+
+    const script = document.createElement("script");
+    script.src =
+      "https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit";
+    script.async = true;
+    script.onerror = function () {
+      script.remove();
+      turnstileScript = null;
+      const shouldNotify = pendingSubmit;
+      pendingSubmit = false;
+      submitBtn.disabled = false;
+      if (shouldNotify) {
+        statusDiv.textContent = "Failed to load verification. Please retry.";
+      }
+    };
+    turnstileScript = script;
+    document.head.appendChild(script);
   }
+
+  window.onTurnstileLoad = renderTurnstile;
+  emailInput.addEventListener("focus", loadTurnstileScript, { once: true });
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -120,12 +145,12 @@ if (form && statusDiv && submitBtn && emailInput && turnstileContainer) {
     pendingSubmit = true;
     submitBtn.disabled = true;
     statusDiv.textContent = "";
-    statusDiv.className = "status-message";
 
     if (turnstileWidgetId !== null && window.turnstile) {
       startChallenge();
     } else {
       statusDiv.textContent = "Loading verification...";
+      loadTurnstileScript();
     }
   });
 }

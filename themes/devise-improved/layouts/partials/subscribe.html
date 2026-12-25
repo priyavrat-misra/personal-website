@@ -11,7 +11,7 @@
             <div id="turnstile-widget"></div>
         </div>
 
-        <small id="form-status" aria-live="polite" class="status-message"></small>
+        <small id="form-status" aria-live="polite"></small>
 
         <noscript>
             JavaScript is required to subscribe via email. Please enable JavaScript or use the <a href="/blog/rss.xml">RSS feed</a>.
@@ -20,4 +20,3 @@
 </div>
 
 {{ partial "asset_js.html" (dict "path" "js/subscribe.js") }}
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit" defer></script>
