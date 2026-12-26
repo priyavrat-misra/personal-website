@@ -1,0 +1,18 @@
+{{ $id := .Get "id" -}}
+{{ $caption := .Get "caption" -}}
+{{ $title := .Get "title" -}}
+{{ $params := .Get "params" -}}
+
+{{ $poster := printf "https://i.ytimg.com/vi/%s/hqdefault.jpg" $id -}}
+{{ $watchUrl := printf "https://www.youtube.com/watch?v=%s" $id -}}
+{{ $captionId := printf "%s-youtube-caption-%d" .Page.File.UniqueID .Ordinal -}}
+<figure>
+  <lite-youtube videoid="{{ $id }}"{{ with $title }} title="{{ . }}"{{ end }}{{ with $params }} params="{{ . }}"{{ end }} style="{{ printf "background-image: url(%q);" $poster | safeCSS }}"{{ if $caption }} aria-labelledby="{{ $captionId }}"{{ end }}>
+    <a href="{{ $watchUrl }}" class="lyt-playbtn" title="Play video">
+      <span class="lyt-visually-hidden">Play video</span>
+    </a>
+  </lite-youtube>
+  {{ with $caption }}
+  <figcaption id="{{ $captionId }}" class="text-center"><small>{{ . | $.Page.RenderString }}</small></figcaption>
+  {{ end }}
+</figure>

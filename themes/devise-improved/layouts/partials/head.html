@@ -28,6 +28,10 @@
     {{- partialCached "asciinema.html" . }}
     {{- end }}
 
+    {{ if or (.Param "youtube") (.HasShortcode "youtube") -}}
+    {{- partialCached "lite-youtube.html" . }}
+    {{- end }}
+
     {{ partial "extra_css.html" . }}
     {{ partial "extra_scripts.html" . }}
 

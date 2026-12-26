@@ -28,6 +28,12 @@ copyright = "&copy; 2022-{year} Priyavrat Misra.<br><em>This site is built on fu
   [[module.mounts]]
     source = "node_modules/asciinema-player/dist/bundle/asciinema-player.css"
     target = "assets/vendor/asciinema-player/asciinema-player.css"
+  [[module.mounts]]
+    source = "node_modules/lite-youtube-embed/src/lite-yt-embed.css"
+    target = "assets/vendor/lite-youtube-embed/lite-yt-embed.css"
+  [[module.mounts]]
+    source = "node_modules/lite-youtube-embed/src/lite-yt-embed.js"
+    target = "assets/vendor/lite-youtube-embed/lite-yt-embed.js"
 
 [taxonomies]
   tag = "tags"
