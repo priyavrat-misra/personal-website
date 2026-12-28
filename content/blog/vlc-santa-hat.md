@@ -1,9 +1,10 @@
 ---
 title: "What's under VLC's Santa Hat?"
 date: 2026-12-28T09:30:00+05:30
-description: "Tracing how VLC puts a Santa hat on its traffic cone, uncovering a Coca-Cola joke, a Konami Code snowstorm, a VLC 4 plot twist, and a hidden Kill Bill easter egg."
+description: "Tracing how VLC puts a Santa hat on its traffic cone, uncovering a Coca-Cola joke, a Konami Code snowstorm, a VLC 4 twist, and a hidden Kill Bill easter egg."
 tags: ["programming", "c++", "vim"]
-ogimage: "vlc-santa-hat/vlcSnow.webp"
+ogimage: "vlc-santa-hat/vlcKonami.webp"
+discuss_url: "https://news.ycombinator.com/item?id=51081645"
 ---
 
 'Tis that time of the year: everyone is out burning leftover vacation days (forcing companies into a change freeze), the {{<a_blank title="Geminids meteor shower" url="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">}} has peaked, and VLC media player has spawned a Christmas hat.
@@ -169,7 +170,7 @@ Unlike the Santa hat, I'd never seen either of these in 13+ years of using VLC, 
 
 Let's start with `vlc-aprilfools`. This time, we'll search for all three variants (`vlc128-aprilfools`, `vlc48-aprilfools`, and `vlc-aprilfools`) at once using `grep`'s extended regex flag (`-E`).
 
-{{< asciinema src="vlc-santa-hat/12-aprilfools.cast" poster="npt:13" keystroke="true" controls="true" caption="Grepping `vlc128-aprilfools`, `vlc48-aprilfools`, and `vlc-aprilfools` (6 hits), then opening the sole code match in `help.cpp` at line 104." >}}
+{{< asciinema src="vlc-santa-hat/12-aprilfools.cast" poster="npt:13" keystroke="true" caption="Grepping `vlc128-aprilfools`, `vlc48-aprilfools`, and `vlc-aprilfools` (6 hits), then opening the sole code match in `help.cpp` at line 104." >}}
 
 Quick and clean. Outside `Makefile.am` and `assets.qrc`, there's a single hit inside `AboutDialog` (`help.cpp`), and it only fires on April 1 (respecting the same `qt-icon-change` toggle). No wonder it stayed invisible for 13 years. There are only so many April Fools jokes you can run into in a day, let alone inside an About dialog.
 
@@ -207,7 +208,7 @@ Time to find and clone the branch everyone actually runs.
 
 Using the same playbook as before, I grepped for `vlc-xmas` to find `3.0.x`'s resource file (its equivalent of `assets.qrc`), fingers crossed that the keyword hadn't changed.
 
-{{< asciinema src="vlc-santa-hat/16-grep-xmas-v3.cast" poster="npt:5" controls="true" caption="Grepping `vlc-xmas` in `3.0.x` (7 hits) and opening `modules/gui/qt/vlc.qrc` at line 7." >}}
+{{< asciinema src="vlc-santa-hat/16-grep-xmas-v3.cast" poster="npt:5" caption="Grepping `vlc-xmas` in `3.0.x` (7 hits) and opening `modules/gui/qt/vlc.qrc` at line 7." >}}
 
 Opening `vlc.qrc` (which later became `assets.qrc` in 4.0) immediately showed an interesting difference from `master`: both `vlc-xmas` and `vlc-kb` were sitting right there, while `vlc-aprilfools` hadn't been added yet.
 
