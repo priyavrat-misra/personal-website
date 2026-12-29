@@ -22,7 +22,7 @@
                     </a>
                 </h1>
                 <p class="muted-text subtitle" aria-hidden="true"></p>
-                <p class="sr-only">{{ .Site.Params.header_subtitle }}</p>
+                <p class="sr-only">{{ delimit .Site.Params.header_subtitle ", " }}</p>
             </hgroup>
             <nav aria-label="Socials">
                 <ul class="list-inline">

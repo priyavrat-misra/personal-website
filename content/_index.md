@@ -1,6 +1,5 @@
 ---
 title: "Priyavrat Misra"
-description: "Priyavrat's corner of the internet."
 ---
 # About
 

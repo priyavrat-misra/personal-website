@@ -242,7 +242,7 @@ $durDoneGap: 1.00; // time between strings
 
 // initializing some variables and functions
 $charCount: 0; $durTotal: 0;
-$strings: {{ .Site.Params.header_subtitle }};
+$strings: ({{ range .Site.Params.header_subtitle }}"{{ . }}", {{ end }});
 @each $string in $strings {
     $charCount: $charCount + str-length($string);
     $durTotal: $durTotal

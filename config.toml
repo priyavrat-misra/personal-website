@@ -67,8 +67,8 @@ copyright = "&copy; 2022-{year} Priyavrat Misra.<br><em>This site is built on fu
 # Configuration Features
 [params]
   header_title = "Priyavrat Misra"
-  header_subtitle = "['Software Engineer', 'Blogger', 'Cycling Enthusiast']"
-  description = "Priyavrat's corner of the internet."
+  header_subtitle = ["Software Engineer", "Systems Nerd", "Vim Apologist", "Occasional Writer"]
+  description = "Systems internals, source-code spelunking, and occasional overengineering."
   avatar = "avatar/120x120.webp"
   avatar_2x = "avatar/180x180.webp"
   knowsAbout = ["Software Engineering", "Distributed Systems", "Open Source", "Web Development"]
