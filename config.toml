@@ -87,7 +87,7 @@ copyright = "&copy; 2022-{year} Priyavrat Misra.<br><em>This site is built on fu
   [[params.social]]
     title = "Strava"
     url = "https://www.strava.com/athletes/priyavrat"
-    icon = "/icons/activity.svg"
+    icon = "/icons/strava.svg"
       
   [[params.social]]
     title = "Email"
