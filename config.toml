@@ -78,22 +78,31 @@ copyright = "&copy; 2022-{year} Priyavrat Misra.<br><em>This site is built on fu
     title = "LinkedIn"
     url = "https://www.linkedin.com/in/priyavrat-misra/"
     icon = "/icons/linkedin.svg"
-  
+    me = true
   [[params.social]]
     title = "GitHub" 
     url = "https://github.com/priyavrat-misra"
     icon = "/icons/github.svg"
-      
+    me = true
+  [[params.social]]
+    title = "X" 
+    url = "https://x.com/PriyavratMisra"
+    icon = "/icons/x.svg"
+    me = true
+  [[params.social]]
+    title = "Mastodon" 
+    url = "https://mastodon.social/@prv_t"
+    icon = "/icons/mastodon.svg"
+    me = true
   [[params.social]]
     title = "Strava"
     url = "https://www.strava.com/athletes/priyavrat"
     icon = "/icons/strava.svg"
-      
+    me = true
   [[params.social]]
     title = "Email"
     url = "mailto:misra.priyavrat@gmail.com"
     icon = "/icons/mail.svg"
-      
   [[params.social]]
     title = "RSS Feed"
     url = "/blog/rss.xml"

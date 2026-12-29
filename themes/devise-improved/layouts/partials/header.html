@@ -27,8 +27,9 @@
             <nav aria-label="Socials">
                 <ul class="list-inline">
                     {{ range .Site.Params.social }}
+                    {{ $isExternal := hasPrefix .url "http" }}
                     <li class="list-inline-item">
-                        <a href="{{ .url }}" title="{{ .title }}" target="_blank" class="text-muted" {{ if in (slice "linkedin" "github" "strava" ) (lower .title) }} rel="me noopener noreferrer" {{ end }}>
+                        <a href="{{ .url }}" title="{{ .title }}"{{ if $isExternal }} target="_blank" rel="{{ if .me }}me {{ end }}noopener noreferrer"{{ end }} class="text-muted">
                             {{ readFile (print "static" .icon) | safeHTML }}
                         </a>
                     </li>
