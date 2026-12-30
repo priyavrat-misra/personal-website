@@ -67,11 +67,11 @@ copyright = "&copy; 2022-{year} Priyavrat Misra.<br><em>This site is built on fu
 # Configuration Features
 [params]
   header_title = "Priyavrat Misra"
-  header_subtitle = ["Software Engineer", "Systems Nerd", "Vim Apologist", "Occasional Writer"]
+  header_subtitle = ["Software Engineer", "CS Enthusiast", "Systems Tinkerer", "Occasional Writer"]
   description = "Systems internals, source-code spelunking, and occasional overengineering."
   avatar = "avatar/120x120.webp"
   avatar_2x = "avatar/180x180.webp"
-  knowsAbout = ["Software Engineering", "Distributed Systems", "Open Source", "Web Development"]
+  knowsAbout = ["Software Engineering", "Identity and Access Management", "Web Security", "Computer Networks", "Operating Systems", "Databases", "Distributed Systems", "Open Source", "Web Development"]
   math = false
   apiBase = "https://api.priyavr.at"
   [[params.social]]
