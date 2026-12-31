@@ -91,7 +91,7 @@ Let's search for `QT_XMAS_JOKE_DAY` next.
 
 {{< asciinema src="vlc-santa-hat/06-xmas-day.cast" poster="npt:7" keystroke="true" caption="Grepping `QT_XMAS_JOKE_DAY` (3 hits) and having a look at its definition in `qt.hpp` at line 157." >}}
 
-The comment right above `#define QT_XMAS_JOKE_DAY 354` has a very dry caveat: _"Note this icon doesn't represent an endorsment of Coca-Cola company."_ (It's a reference to {{<a_blank title="Coca-Cola's famous 1930s Christmas ad campaigns" url="https://www.coca-colacompany.com/about-us/history/haddon-sundblom-and-the-coca-cola-santas">}}, featuring Haddon Sundblom's Santa, which is what gave us the modern red and white Santa. So putting a red and white hat on top of VLC's orange cone was a very subtle nod to that and hence the very dry corporate lawyer disclaimer.)
+The comment right above `#define QT_XMAS_JOKE_DAY 354` has a wonderfully dry caveat: _"Note this icon doesn't represent an endorsment of Coca-Cola company."_ It's a nod to {{<a_blank title="Coca-Cola's famous 1930s Christmas ad campaigns" url="https://www.coca-colacompany.com/about-us/history/haddon-sundblom-and-the-coca-cola-santas">}}, featuring Haddon Sundblom's Santa, which popularized and standardized the red-and-white look (though Santa predates Coke by decades, as noted in the 2007 BBC News Magazine piece {{<a_blank title="Did Coke really turn Santa red and white?" url="http://news.bbc.co.uk/1/hi/magazine/7152054.stm">}}). Slapping a red-and-white hat onto VLC's orange cone earned a mock corporate-lawyer disclaimer.
 
 More importantly `grep` only gave us 3 hits: `qt.cpp` (which we just read), the definition in `qt.hpp`, and one more file we haven't opened yet: `mainctx.cpp`. Let's have a look at that.
 
