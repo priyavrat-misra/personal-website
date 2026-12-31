@@ -24,6 +24,8 @@ There's no shortage of ways to explore a repo: GitHub's web <abbr title="User In
 
 Prior to cloning, I was just curious. VLC's repo was at 113,861 commits at the time of writing, so I went in and tried to click my way back to commit #1 on GitHub. The calendar picker on GitHub would only go back to `2005-04-07`, so I did a quick mental binary search in the URL bar (going back in years and months by setting `since=` and `until=`) until I hit {{<a_blank title="VLC's August 1999 commits on GitHub" url="https://github.com/videolan/vlc/commits/master/?since=1999-08-01&until=1999-09-01">}}. There it was, the first commit: "Initial revision" by Michel Kaempf on August 8th 1999. The fact that it's called a "revision" rather than a "commit" is a very strong hint that there's even more history prior to Git.
 
+> **Update**: Good catch from {{<a_blank title="exmadscientist" url="https://news.ycombinator.com/item?id=51128331">}}! I over-read the word "revision." Git wasn't released until <time>April 7, 2005</time> (which is also why GitHub's calendar picker stops right on `2005-04-07`). Older VCS tools like CVS called commits "revisions." So "Initial revision" is simply the actual start of the repository's VCS history rather than a sign of missing pre-Git commits.
+
 ![GitHub's commit history calendar widget capped at April 7, 2005.](vlc-santa-hat/calendar.webp "GitHub's calendar picker cuts off at April 7th 2005.")
 
 ![Screenshot of VLC's earliest visible commit on GitHub, titled 'Initial revision' by Michel Kaempf on August 8, 1999.](vlc-santa-hat/initialCommit.webp "VLC's earliest commit on GitHub, titled 'Initial revision', dated August 8, 1999.")
