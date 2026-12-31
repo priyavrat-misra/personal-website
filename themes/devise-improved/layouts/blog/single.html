@@ -57,11 +57,18 @@
 
 {{ define "comments" }}
 <section class="container" aria-label="Comments">
-    {{ if .Params.discuss_url }}
+    {{- $discussions := slice }}
+    {{- with .Params.discuss_url }}
+        {{- $discussions = $discussions | append (dict "label" "Hacker News" "url" .) }}
+    {{- end }}
+    {{- with .Params.lobsters_url }}
+        {{- $discussions = $discussions | append (dict "label" "lobste.rs" "url" .) }}
+    {{- end }}
+    {{- with $discussions }}
     <p class="text-center h6">
-        Join the discussion on <a href="{{ .Params.discuss_url }}" target="_blank">Hacker News</a> or leave a comment below
+        Join the discussion on {{ range $i, $d := . }}{{ if $i }}, {{ end }}<a href="{{ $d.url }}" target="_blank">{{ $d.label }}</a>{{ end }}{{ if gt (len .) 1 }},{{ end }} or leave a comment below
     </p>
-    {{ end }}
+    {{- end }}
 <div id="giscus-comments-container"></div>
 <script>
     // Determine the initial theme based on system preference

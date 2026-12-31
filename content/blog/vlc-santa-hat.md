@@ -5,6 +5,7 @@ description: "Tracing how VLC puts a Santa hat on its traffic cone, uncovering a
 tags: ["programming", "c++", "vim"]
 ogimage: "vlc-santa-hat/vlcKonami.webp"
 discuss_url: "https://news.ycombinator.com/item?id=51081645"
+lobsters_url: "https://lobste.rs/s/i7fvar"
 ---
 
 'Tis that time of the year: everyone is out burning leftover vacation days (forcing companies into a change freeze), the {{<a_blank title="Geminids meteor shower" url="https://science.nasa.gov/solar-system/meteors-meteorites/geminids/">}} has peaked, and VLC media player has spawned a Christmas hat.
